@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;1,900&display=swap');
+
+:root {
+    --bg-color: black;
+    --text-color: azure;
+    --glow-color: #39c6d6;
+    --button-bg: #39c6d6;
+    --button-text: #111;
+    --love-color: #ff69b4; /* Pink untuk logo love */
+}
+
+.light-mode {
+    --bg-color: white;
+    --text-color: #111;
+    --glow-color: #007bff;
+    --button-bg: #007bff;
+    --button-text: white;
+    --love-color: #ff1493; /* Deep pink untuk mode terang */
+}
+
+* {
+    font-family: 'Poppins', cursive;
+}
+
+body {
+    color: var(--text-color);
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.love-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    color: var(--love-color);
+    transition: color 0.3s, transform 0.2s;
+}
+
+.love-toggle:hover {
+    transform: scale(1.1);
+}
+
+.greetings {
+    font-size: 6rem;
+    font-weight: 900;
+    text-align: center;
+}
+
+.greetings > span {
+    animation: glow 2.5s ease-in-out infinite;
+}
+
+@keyframes glow {
+    0%, 100% {
+        color: var(--text-color);
+        text-shadow: 0 0 12px var(--glow-color), 0 0 50px var(--glow-color), 0 0 100px var(--glow-color);
+    }
+    10%, 90% {
+        color: var(--bg-color);
+        text-shadow: none;
+    }
+}
+
+/* Animasi untuk greetings pertama (HALLO - 5 huruf) */
+.greetings:nth-of-type(1) > span:nth-child(1) { animation-delay: 0s; }
+.greetings:nth-of-type(1) > span:nth-child(2) { animation-delay: 0.2s; }
+.greetings:nth-of-type(1) > span:nth-child(3) { animation-delay: 0.4s; }
+.greetings:nth-of-type(1) > span:nth-child(4) { animation-delay: 0.6s; }
+.greetings:nth-of-type(1) > span:nth-child(5) { animation-delay: 0.8s; }
+
+/* Animasi untuk greetings kedua (NABELA - 6 huruf) */
+.greetings:nth-of-type(2) > span:nth-child(1) { animation-delay: 0s; }
+.greetings:nth-of-type(2) > span:nth-child(2) { animation-delay: 0.2s; }
+.greetings:nth-of-type(2) > span:nth-child(3) { animation-delay: 0.4s; }
+.greetings:nth-of-type(2) > span:nth-child(4) { animation-delay: 0.6s; }
+.greetings:nth-of-type(2) > span:nth-child(5) { animation-delay: 0.8s; }
+.greetings:nth-of-type(2) > span:nth-child(6) { animation-delay: 1s; }
+
+.description {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.descriptionn {
+    position: absolute; /* Agar bisa bergerak bebas di layar */
+    color: black; /* Warna teks hitam */
+    font-size: 2em; /* Ukuran font, sesuaikan jika perlu */
+    font-weight: bold; /* Membuat teks lebih menonjol */
+    animation: bounceFree 6s ease-in-out infinite; /* Animasi bouncing bebas selama 6 detik, berulang */
+    z-index: 15; /* Z-index tinggi agar di depan elemen lain jika perlu */
+}
+
+.descriptionn span {
+    display: inline-block; /* Agar animasi berlaku pada span */
+}
+
+/* Animasi bouncing bebas: bergerak acak di layar dengan efek mantul dan rotasi */
+@keyframes bounceFree {
+    0% {
+        top: 20%; /* Posisi awal */
+        left: 20%;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    16% {
+        top: 50%; /* Bergerak ke tengah kanan */
+        left: 70%;
+        transform: translate(10px, -10px) rotate(45deg) scale(1.2); /* Mantul dengan rotasi */
+    }
+    33% {
+        top: 80%; /* Turun ke bawah kiri */
+        left: 30%;
+        transform: translate(-10px, 10px) rotate(-30deg) scale(0.9);
+    }
+    50% {
+        top: 40%; /* Naik ke atas kanan */
+        left: 80%;
+        transform: translate(15px, -15px) rotate(90deg) scale(1.1);
+    }
+    66% {
+        top: 70%; /* Bergerak ke bawah tengah */
+        left: 50%;
+        transform: translate(0, 20px) rotate(180deg) scale(0.8);
+    }
+    83% {
+        top: 10%; /* Naik ke atas kiri */
+        left: 10%;
+        transform: translate(-15px, -20px) rotate(-90deg) scale(1.3);
+    }
+    100% {
+        top: 20%; /* Kembali ke awal */
+        left: 20%;
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+}
+
+.button button {
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+.button button:hover {
+    background-color: var(--glow-color);
+}
+
+.button a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Teks di pojok kiri bawah */
+.footer-text {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: black; /* Warna hitam tetap */
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: left;
+}
+
+@media screen and (max-width: 574px) {
+    .greetings {
+        font-size: 3rem;
+        font-weight: 500;
+    }
+    .description {
+        font-size: 1rem;
+    }
+    .button button {
+        font-size: 0.8rem;
+        padding: 8px 16px;
+    }
+    .love-toggle svg {
+        width: 25px;
+        height: 25px;
+    }
+    .footer-text {
+        font-size: 0.8rem;
+        bottom: 10px;
+        left: 10px;
+    }
+}

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>i love you</title>
+    <link rel="stylesheet" href="styless.css" />
+    <style>
+      /* Gambar tengah ukuran sedang dengan animasi gerak */
+      .center-image {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 320px; /* ukuran sedang */
+        max-width: 45vw;
+        height: auto;
+        z-index: 50;
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+        animation: floatMove 5s ease-in-out infinite;
+      }
+
+      @keyframes floatMove {
+        0% {
+          transform: translate(-50%, -54%) rotate(-1deg);
+        }
+        /* Tombol fallback audio file */
+        .audio-play-btn {
+          position: fixed;
+          right: 16px;
+          bottom: 16px;
+          z-index: 99999;
+          background: rgba(0,0,0,0.6);
+          color: #fff;
+          padding: 8px 12px;
+          border-radius: 999px;
+          font-weight: 600;
+          border: none;
+          cursor: pointer;
+          display: none;
+          align-items: center;
+          gap: 8px;
+        }
+        .audio-play-btn.show { display: inline-flex; }
+        .audio-play-btn svg { width: 18px; height: 18px; }
+        25% {
+          transform: translate(-49%, -50%) rotate(1deg);
+        }
+        50% {
+          transform: translate(-50%, -46%) rotate(-1deg);
+        }
+        75% {
+          transform: translate(-51%, -50%) rotate(1deg);
+        }
+        100% {
+          transform: translate(-50%, -54%) rotate(-1deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="heart h0"></div>
+    <div class="heart h1"></div>
+    <div class="heart h2"></div>
+    <div class="heart h3"></div>
+    <div class="heart h4"></div>
+    <div class="heart h5"></div>
+    <div class="heart h6"></div>
+    <!-- Gambar tengah; ganti src jika perlu -->
+    <img src="bela2.jpeg" alt="Center Image" class="center-image" />
+    <!-- Local backsound (WebM). Ganti 'music.webm' dengan nama file Anda -->
+    <audio id="bg-audio" src="ifoundu.webm" loop preload="auto"></audio>
+    <button id="file-audio-btn" class="audio-play-btn" aria-label="Toggle music">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      Play
+    </button>
+    <script>
+      const fileAudio = document.getElementById('bg-audio');
+      const fileBtn = document.getElementById('file-audio-btn');
+      fileAudio.volume = 0.85;
+      // Try autoplay; if blocked show fallback button
+      fileAudio.play().then(() => {
+        fileBtn.classList.remove('show');
+        fileBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h4v12H6zM14 6h4v12h-4z"/></svg> Pause';
+      }).catch(() => {
+        fileBtn.classList.add('show');
+      });
+
+      fileBtn.addEventListener('click', () => {
+        if (fileAudio.paused) {
+          fileAudio.play().then(() => {
+            fileBtn.classList.remove('show');
+            fileBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h4v12H6zM14 6h4v12h-4z"/></svg> Pause';
+          }).catch(() => {
+            fileBtn.classList.add('show');
+          });
+        } else {
+          fileAudio.pause();
+          fileBtn.classList.add('show');
+          fileBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg> Play';
+        }
+      });
+      // Optional: unmute/play on first user interaction if autoplay was blocked
+      document.addEventListener('click', function oncePlay(){
+        if (fileAudio.paused) {
+          fileAudio.play().then(()=>{ fileBtn.classList.remove('show'); }).catch(()=>{});
+        }
+        document.removeEventListener('click', oncePlay);
+      });
+    </script>
+  </body>
+</html>
